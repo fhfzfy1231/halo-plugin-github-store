@@ -1,0 +1,19 @@
+apiVersion: plugin.halo.run/v1alpha1
+kind: Plugin
+metadata:
+  name: PluginGithubStore
+spec:
+  enabled: true
+  requires: ">=2.23.0"
+  author:
+    name: githubstore
+    website: https://github.com
+  homepage: https://github.com
+  repo: https://github.com
+  issues: https://github.com
+  displayName: "GitHub 仓库存储"
+  description: "将 Halo 附件存入你自己的 GitHub 私有仓库（PAT 鉴权），并通过站点内置代理对外提供访问。"
+  settingName: githubstore-settings
+  configMapName: githubstore-configmap
+  license:
+    - name: "GPL-3.0"

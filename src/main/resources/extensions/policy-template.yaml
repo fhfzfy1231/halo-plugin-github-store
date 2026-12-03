@@ -1,0 +1,7 @@
+apiVersion: storage.halo.run/v1alpha1
+kind: PolicyTemplate
+metadata:
+  name: githubstore
+spec:
+  displayName: GitHub 仓库存储
+  settingName: githubstore-policy-settings

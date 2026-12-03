@@ -1,0 +1,33 @@
+apiVersion: v1alpha1
+kind: Setting
+metadata:
+  name: githubstore-settings
+spec:
+  forms:
+    - group: default
+      label: 网络与访问
+      formSchema:
+        - $formkit: checkbox
+          name: proxyEnabled
+          label: 启用 HTTP 代理
+          value: false
+          help: 当 Halo 所在服务器无法直接访问 api.github.com 时开启。
+        - $formkit: text
+          name: proxyHost
+          label: 代理主机
+          placeholder: 127.0.0.1
+        - $formkit: number
+          name: proxyPort
+          label: 代理端口
+          placeholder: 7890
+          value: 7890
+        - $formkit: number
+          name: timeoutMs
+          label: 请求超时（毫秒）
+          value: 20000
+          validation: required
+        - $formkit: number
+          name: cacheMaxMb
+          label: 附件读取缓存上限（MB）
+          value: 64
+          help: 设为 0 可关闭缓存。缓存用于加速前台图片读取，减少 GitHub API 调用。

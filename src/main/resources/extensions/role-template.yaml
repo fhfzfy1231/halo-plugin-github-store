@@ -1,0 +1,15 @@
+apiVersion: v1alpha1
+kind: Role
+metadata:
+  name: role-template-githubstore-anonymous-attachments
+  labels:
+    halo.run/role-template: "true"
+    halo.run/hidden: "true"
+    rbac.authorization.halo.run/aggregate-to-anonymous: "true"
+rules:
+  # 前台文章里的图片由匿名访客加载，因此把附件内容的读取权限聚合到 anonymous 角色。
+  # 注意：路由是 /attachments/{name}/raw，RBAC 会把子资源拼成 "attachments/raw"，
+  # 所以 rules.resources 必须写成带子资源的形式，只写 "attachments" 匹配不到。
+  - apiGroups: [ "githubstore.halo.run" ]
+    resources: [ "attachments/raw" ]
+    verbs: [ "get" ]

@@ -1,0 +1,81 @@
+apiVersion: v1alpha1
+kind: Setting
+metadata:
+  name: githubstore-policy-settings
+spec:
+  forms:
+    - group: default
+      formSchema:
+        - $formkit: text
+          name: owner
+          label: 仓库所有者
+          placeholder: 你的 GitHub 用户名或组织名
+          validation: required
+        - $formkit: text
+          name: repo
+          label: 仓库名称
+          placeholder: halo-media
+          validation: required
+        - $formkit: text
+          name: branch
+          label: 分支
+          value: main
+          validation: required
+        - $formkit: password
+          name: token
+          label: 访问令牌（PAT）
+          validation: required
+          help: 私有仓库需要自带 repo 权限的 Fine-grained PAT（Contents 读写）。
+        - $formkit: text
+          name: path
+          label: 上传目录
+          placeholder: 留空则上传到仓库根目录
+        - $formkit: radio
+          name: accessMode
+          label: 文件访问方式
+          value: PROXY
+          options:
+            - label: 站点代理（私有仓库必选）
+              value: PROXY
+            - label: jsDelivr CDN（仅公开仓库）
+              value: CDN
+          help: 私有仓库不支持 jsDelivr，请保持「站点代理」。
+        - $formkit: text
+          name: cdnHost
+          label: CDN 域名
+          value: gcore.jsdelivr.net
+          help: 仅当访问方式为 CDN 时生效。
+        - $formkit: radio
+          name: folderPattern
+          label: 目录结构
+          value: yyyyMM
+          options:
+            - label: 不分目录
+              value: NONE
+            - label: 按年 yyyy
+              value: yyyy
+            - label: 按月 yyyyMM
+              value: yyyyMM
+            - label: 按日 yyyyMMdd
+              value: yyyyMMdd
+        - $formkit: radio
+          name: fileNamePattern
+          label: 文件命名
+          value: ORIGINAL_TIMESTAMP
+          options:
+            - label: 原文件名-时间戳
+              value: ORIGINAL_TIMESTAMP
+            - label: 时间戳-原文件名
+              value: TIMESTAMP_ORIGINAL
+            - label: 随机 UUID
+              value: UUID
+        - $formkit: number
+          name: maxUploadMb
+          label: 单文件大小上限（MB）
+          value: 50
+          validation: required
+          help: GitHub Contents API 硬性上限为 100 MB，建议不超过 50 MB。
+        - $formkit: checkbox
+          name: deleteRemote
+          label: 删除附件时同时删除仓库文件
+          value: true
